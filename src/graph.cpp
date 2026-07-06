@@ -6,16 +6,26 @@
 
 Graph::Graph() {
     // TODO:
-    // Create a method to input graphs (json/txt input file??)
-    vertices = {'A', 'B', 'C', 'D', 'E'};
+    // (TOP PRIORITY) It's pain in the ass to type it manually so create a function to input graphs (json/txt input file??)
+    // vertices = {'A', 'B', 'C', 'D', 'E'};
 
-    edges['A'] = {{'C', 2.0}, {'D', 4.0}, {'E', 17.0}};
-    edges['B'] = {{'E', 5.0}};
-    edges['C'] = {{'D', 1.0}};
-    edges['D'] = {{'B', 1.0}};
+    // edges['A'] = {{'C', 2.0}, {'D', 4.0}, {'E', 17.0}};
+    // edges['B'] = {{'E', 5.0}};
+    // edges['C'] = {{'D', 1.0}};
+    // edges['D'] = {{'B', 1.0}};
+
+    vertices = {'S', 'A', 'B', 'C', 'D', 'E'};
+
+    edges['S'] = {{'E', 8.0}, {'A', 10.0}};
+    edges['A'] = {{'C', 2.0}};
+    edges['B'] = {{'A', 1.0}};
+    edges['C'] = {{'B', -2.0}};
+    edges['D'] = {{'A', -4.0}, {'C', -1.0}};
+    edges['E'] = {{'D', 1.0}};
 }
 
-// * Add more algorithms for searching shortest path
+// TODO:
+// * Add min-heap data structure so that you can use it as priority queue
 void Graph::dijkstra(char source) {
     std::vector<char> queue = {};
     queue.push_back(source);
@@ -27,7 +37,7 @@ void Graph::dijkstra(char source) {
 
     char min;
     while (queue.size() > 0) {
-        min = pop_min(&queue, &distances);
+        min = pop_min(&queue, &distances); // Popped elements are nodes that are the shortest path
         for (const auto& neigh : edges[min]) {
             if (distances[min] + neigh.second < distances[neigh.first]) {
                 distances[neigh.first] = distances[min] + neigh.second;
@@ -40,14 +50,54 @@ void Graph::dijkstra(char source) {
         std::cout << key << ": " << value << "\n";
 }
 
+void Graph::bellman_ford(char source) {
+    std::unordered_map<char, double> distances;
+    for (const auto& v : vertices)
+        distances[v] = INF;
+    distances[source] = 0;
+
+    for (int i = 0; i < vertices.size() - 1; i++) {
+        for (const auto& vert : vertices) {
+            for (const auto& neigh : edges[vert]) {
+                if (distances[vert] + neigh.second < distances[neigh.first] && distances[vert] != INF) {
+                    distances[neigh.first] = distances[vert] + neigh.second;
+                }
+            }
+        }
+    }
+
+    for (const auto& [key, value] : distances)
+        std::cout << key << ": " << value << "\n";
+}
+
+void Graph::bfs() {
+
+}
+
+void Graph::dfs() {
+
+}
+
+void Graph::a_star() {
+
+}
+
 std::ostream& operator<<(std::ostream& out, const Graph& graph) {
     out << std::fixed << std::showpoint << std::setprecision(1);
+
+    for (int i = 0; i < 50; i++)
+        std::cout << "-";
+    std::cout << "\n";
 
     for (const auto& [vert, neighs] : graph.edges) {
         for (const auto& n : neighs) {
             out <<  vert << " -\t" << n.second << "\t-> " << n.first << "\n";
         }
     }
+
+    for (int i = 0; i < 50; i++)
+        std::cout << "-";
+    std::cout << "\n";
 
     return out;
 }

@@ -17,6 +17,10 @@ public:
 
     void dijkstra(char source);
     void bellman_ford(char source);
+    void bfs();
+    void dfs();
+    void a_star();
+
 
     friend std::ostream& operator<<(std::ostream& out, const Graph& graph);
 
