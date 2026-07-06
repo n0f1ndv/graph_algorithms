@@ -1,0 +1,67 @@
+#include <iostream>
+#include <iomanip>
+#include <algorithm>
+
+#include "graph.hpp"
+
+Graph::Graph() {
+    // TODO:
+    // Create a method to input graphs (json/txt input file??)
+    vertices = {'A', 'B', 'C', 'D', 'E'};
+
+    edges['A'] = {{'C', 2.0}, {'D', 4.0}, {'E', 17.0}};
+    edges['B'] = {{'E', 5.0}};
+    edges['C'] = {{'D', 1.0}};
+    edges['D'] = {{'B', 1.0}};
+}
+
+// * Add more algorithms for searching shortest path
+void Graph::dijkstra(char source) {
+    std::vector<char> queue = {};
+    queue.push_back(source);
+
+    std::unordered_map<char, double> distances;
+    for (const auto& v : vertices)
+        distances[v] = INF;
+    distances[source] = 0;
+
+    char min;
+    while (queue.size() > 0) {
+        min = pop_min(&queue, &distances);
+        for (const auto& neigh : edges[min]) {
+            if (distances[min] + neigh.second < distances[neigh.first]) {
+                distances[neigh.first] = distances[min] + neigh.second;
+                queue.push_back(neigh.first);
+            }
+        }
+    }
+
+    for (const auto& [key, value] : distances)
+        std::cout << key << ": " << value << "\n";
+}
+
+std::ostream& operator<<(std::ostream& out, const Graph& graph) {
+    out << std::fixed << std::showpoint << std::setprecision(1);
+
+    for (const auto& [vert, neighs] : graph.edges) {
+        for (const auto& n : neighs) {
+            out <<  vert << " -\t" << n.second << "\t-> " << n.first << "\n";
+        }
+    }
+
+    return out;
+}
+
+char Graph::pop_min(std::vector<char> *queue, std::unordered_map<char, double> *dist) {
+    char min = (*queue)[0];
+    for (int i = 1; i < queue->size(); i++) {
+        char key = (*queue)[i];
+
+        if ((*dist)[key] < min)
+            min = (*dist)[key];
+    }
+
+    queue->erase(std::find(queue->begin(), queue->end(), min));
+
+    return min;
+}

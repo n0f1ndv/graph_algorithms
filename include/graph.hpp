@@ -5,9 +5,24 @@
 
 const double INF = std::numeric_limits<double>::infinity();
 
-// Adjacency list directed weighted graph represenatation:
-// source -> destination, weight
-typedef std::unordered_map<char, std::vector<std::pair<char, double>>> Adjacency_list;
-
 // TODO:
 // * Add more graph representations
+// Adjacency list directed weighted graph represenatation:
+// source -> destination, weight
+typedef std::unordered_map<char, std::vector<std::pair<char, double>>> adjacency_list;
+
+class Graph {
+public:
+    Graph();    
+
+    void dijkstra(char source);
+    void bellman_ford(char source);
+
+    friend std::ostream& operator<<(std::ostream& out, const Graph& graph);
+
+private:
+    adjacency_list edges;
+    std::vector<char> vertices;
+
+    char pop_min(std::vector<char> *queue, std::unordered_map<char, double> *dist);
+};
