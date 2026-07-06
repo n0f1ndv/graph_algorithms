@@ -1,6 +1,7 @@
 #include <iostream>
 #include <iomanip>
 #include <algorithm>
+#include <queue>
 
 #include "graph.hpp"
 
@@ -70,15 +71,31 @@ void Graph::bellman_ford(char source) {
         std::cout << key << ": " << value << "\n";
 }
 
-void Graph::bfs() {
+void Graph::bfs(char source) {
+    std::queue<char> q;
+    q.push(source);
 
+    std::unordered_map<char, bool> visited;
+    std::vector<char> result;
+
+    while (!q.empty()) {
+        char v = q.front();
+        std::cout << v << " ";
+
+        q.pop();
+        visited[v] = true;
+
+        for (const auto& neigh : edges[v]) {
+            if (visited[neigh.first] == false) {
+                visited[neigh.first] = true;
+                q.push(neigh.first);
+            }
+        }
+    }
+    std::cout << "\n";
 }
 
-void Graph::dfs() {
-
-}
-
-void Graph::a_star() {
+void Graph::dfs(char source) {
 
 }
 
