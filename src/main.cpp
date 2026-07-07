@@ -10,5 +10,5 @@ int main() {
     std::cout << graph;
 
     // graph.dijkstra('A');
-    graph.bfs('S');
+    graph.dfs('S');
 }

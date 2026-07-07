@@ -76,7 +76,6 @@ void Graph::bfs(char source) {
     q.push(source);
 
     std::unordered_map<char, bool> visited;
-    std::vector<char> result;
 
     while (!q.empty()) {
         char v = q.front();
@@ -95,8 +94,22 @@ void Graph::bfs(char source) {
     std::cout << "\n";
 }
 
-void Graph::dfs(char source) {
+void Graph::rec_dfs(std::unordered_map<char, bool> *visited, char source) {
+    (*visited)[source] = true;
+    std::cout << source;
 
+    for (const auto& neigh : edges[source]) {
+        if ((*visited)[neigh.first] == false) {
+            rec_dfs(visited, neigh.first);
+        }
+    }
+}
+
+void Graph::dfs(char source) {
+    std::unordered_map<char, bool> visited;
+    rec_dfs(&visited, source);
+
+    std::cout << "\n";
 }
 
 std::ostream& operator<<(std::ostream& out, const Graph& graph) {

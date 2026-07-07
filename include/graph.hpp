@@ -26,5 +26,6 @@ private:
     adjacency_list edges;
     std::vector<char> vertices;
 
+    void rec_dfs(std::unordered_map<char, bool> *visited, char source);
     char pop_min(std::vector<char> *queue, std::unordered_map<char, double> *dist);
 };
