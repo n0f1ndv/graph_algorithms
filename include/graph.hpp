@@ -2,6 +2,7 @@
 
 #include <unordered_map>
 #include <vector>
+#include <string>
 
 const double INF = std::numeric_limits<double>::infinity();
 
@@ -13,7 +14,7 @@ typedef std::unordered_map<char, std::vector<std::pair<char, double>>> adjacency
 
 class Graph {
 public:
-    Graph();    
+    Graph(std::string path);    
 
     void dijkstra(char source);
     void bellman_ford(char source);

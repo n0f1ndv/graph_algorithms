@@ -11,7 +11,7 @@ int main(int argc, char* argv[]) {
         std::cout << "Available algorithms:\ndfs\nbfs\ndijkstra\nbellman-ford\n";
     }
     else {
-        Graph graph = Graph();
+        Graph graph("data/graph.json");
         std::cout << graph;
 
         if (strcmp(argv[1], "dfs") == 0) {

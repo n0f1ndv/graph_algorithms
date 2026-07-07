@@ -1,28 +1,25 @@
 #include <iostream>
+#include <fstream>
 #include <iomanip>
 #include <algorithm>
 #include <queue>
+#include <nlohman/json.hpp>
 
 #include "graph.hpp"
 
-Graph::Graph() {
-    // TODO:
-    // (TOP PRIORITY) It's pain in the ass to type it manually so create a function to input graphs (json/txt input file??)
-    // vertices = {'A', 'B', 'C', 'D', 'E'};
+using json = nlohmann::json;
 
-    // edges['A'] = {{'C', 2.0}, {'D', 4.0}, {'E', 17.0}};
-    // edges['B'] = {{'E', 5.0}};
-    // edges['C'] = {{'D', 1.0}};
-    // edges['D'] = {{'B', 1.0}};
+Graph::Graph(std::string path) {
+    std::ifstream file(path);
+    json data = json::parse(file);
 
-    vertices = {'S', 'A', 'B', 'C', 'D', 'E'};
+    for (const auto& element : data) {
+        char from = element["from"].get<std::string>()[0];
+        char to = element["to"].get<std::string>()[0];
+        double weight = element["w"].get<double>();
 
-    edges['S'] = {{'E', 8.0}, {'A', 10.0}};
-    edges['A'] = {{'C', 2.0}};
-    edges['B'] = {{'A', 1.0}};
-    edges['C'] = {{'B', -2.0}};
-    edges['D'] = {{'A', -4.0}, {'C', -1.0}};
-    edges['E'] = {{'D', 1.0}};
+        edges[from].push_back({to, weight});
+    }
 }
 
 // TODO:
