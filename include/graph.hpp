@@ -7,7 +7,7 @@
 const double INF = std::numeric_limits<double>::infinity();
 
 // TODO:
-// * Add more graph representations
+// * Add more graph representations (matrix, edge list)
 // Adjacency list directed weighted graph represenatation:
 // source -> destination, weight
 typedef std::unordered_map<char, std::vector<std::pair<char, double>>> adjacency_list;

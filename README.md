@@ -1,4 +1,5 @@
 ## Graph algorithms
+This project implements array of algorithms performed on graphs.
 
 ## Installation & Compliation
 Get the repository:
@@ -17,7 +18,7 @@ Build the project:
 cmake --build build
 ```
 
-Run the app:
+Run the app, it will display available options:
 ``` bash
 ./build/app
 ```
